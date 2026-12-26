@@ -38,5 +38,10 @@ public class Main {
         System.out.println("Lana Del Rey popular: " + artist2.isPopular());
         artist2.setMonthlyListeners(500000);
         System.out.println("Lana Del Rey popular after update: " + artist2.isPopular());
+
+        System.out.println("Before: " + song1.getTitle());
+        song1.setTitle("Save your tears");
+        System.out.println("After: " + song1.getTitle());
     }
+
 }

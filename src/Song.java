@@ -27,6 +27,10 @@ public class Song {
         return durationSec;
     }
 
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
     public void setDurationSec(int durationSec) {
         this.durationSec = durationSec;
     }
