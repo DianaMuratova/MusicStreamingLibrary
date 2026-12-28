@@ -30,7 +30,9 @@ public class Artist {
     }
 
     public void setMonthlyListeners(int monthlyListeners) {
-        this.monthlyListeners = monthlyListeners;
+        if (monthlyListeners >= 0) {
+            this.monthlyListeners = monthlyListeners;
+        }
     }
 
     public boolean isPopular() {

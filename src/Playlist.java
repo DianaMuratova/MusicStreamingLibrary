@@ -63,11 +63,27 @@ public class Playlist {
     }
 
     public void sortByDuration() {
-            songs.sort((a, b) -> Integer.compare(a.getDurationSec(), b.getDurationSec()));
+           for (int i = 0; i < songs.size() - 1; i++) {
+               for (int j = 0; j < songs.size() - 1 - i; j++) {
+                   if (songs.get(j).getDurationSec() > songs.get(j + 1).getDurationSec()) {
+                       Song temp = songs.get(j);
+                       songs.set(j, songs.get(j + 1));
+                       songs.set(j + 1, temp);
+                   }
+               }
+           }
     }
 
     public void sortByTitle() {
-            songs.sort((a, b) -> a.getTitle().compareTo(b.getTitle()));
+            for (int i = 0; i < songs.size() - 1; i++) {
+                for (int j = 0; j < songs.size() - 1 - i; j++) {
+                    if (songs.get(j).getTitle().compareTo(songs.get(j + 1).getTitle()) > 0) {
+                        Song temp = songs.get(j);
+                        songs.set(j, songs.get(j + 1));
+                        songs.set(j + 1, temp);
+                    }
+                }
+            }
     }
 
     @Override
