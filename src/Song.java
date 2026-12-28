@@ -1,18 +1,11 @@
-public class Song {
-    private String title;
+public class Song extends MediaItem {
     private Artist artist;
-    private int durationSec;
     private String genre;
 
     public Song(String title, Artist artist, int durationSec, String genre) {
-        this.title = title;
+        super(title, durationSec);
         this.artist = artist;
-        this.durationSec = durationSec;
         this.genre = genre;
-    }
-
-    public String getTitle() {
-        return title;
     }
 
     public Artist getArtist() {
@@ -23,34 +16,24 @@ public class Song {
         this.artist = artist;
     }
 
-    public int getDurationSec() {
-        return durationSec;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setDurationSec(int durationSec) {
-        this.durationSec = durationSec;
+    public String getGenre() {
+        return genre;
     }
 
     public void setGenre(String genre) {
         this.genre = genre;
     }
 
-    public String getFormattedDuration() {
-        int min = durationSec / 60;
-        int sec = durationSec % 60;
-        return String.format("%d:%02d", min, sec);
-    }
-
     public boolean isLongerThan(Song other) {
-        return this.durationSec > other.durationSec;
+        return this.getDurationSec() > other.getDurationSec();
     }
 
     @Override
+    public String getInfo() {
+        return "Song: " + getTitle() + " by " + artist.getName() + " (" + genre + ") ";
+    }
+    @Override
     public String toString() {
-        return "Song{title='" + title + "', artist='" + artist.getName() + "', duration=" + getFormattedDuration() + ", genre='" + genre + "'}";
+        return "Song{title='" + getTitle()   + "', artist='" + artist.getName() + "', duration=" + getFormattedDuration() + ", genre='" + genre + "'}";
     }
 }
