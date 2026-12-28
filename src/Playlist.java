@@ -42,6 +42,34 @@ public class Playlist {
                 System.out.println((i + 1) + "." + songs.get(i));
             }
     }
+
+    public ArrayList<Song> filterByGenre(String genre) {
+            ArrayList<Song> result = new ArrayList<>();
+            for (Song song : songs) {
+                if (song.getGenre().equals(genre)) {
+                    result.add(song);
+                }
+            }
+            return result;
+    }
+
+    public Song findByTitle(String title) {
+            for (Song song : songs) {
+                if (song.getTitle().equals(title)) {
+                    return song;
+                }
+            }
+            return null;
+    }
+
+    public void sortByDuration() {
+            songs.sort((a, b) -> Integer.compare(a.getDurationSec(), b.getDurationSec()));
+    }
+
+    public void sortByTitle() {
+            songs.sort((a, b) -> a.getTitle().compareTo(b.getTitle()));
+    }
+
     @Override
     public String toString() {
             return "Playlist{name='" + name + "', songs=" + songs.size()+ ", totalDuration=" + getTotalDuration() + " sec}";

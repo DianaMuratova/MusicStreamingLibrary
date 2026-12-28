@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 public class Main {
     public static void main(String[] args) {
         Artist artist1 = new Artist("The Weeknd", "Canada", 119_100_000);
@@ -34,6 +35,8 @@ public class Main {
         System.out.println("song1 == songCopy: " + (song1 == songCopy));
         System.out.println("same title: " + song1.getTitle().equals(songCopy.getTitle()));
 
+        System.out.println("song1.equals(songCopy): " + song1.equals(songCopy));
+
         System.out.println();
         System.out.println("Lana Del Rey popular: " + artist2.isPopular());
         artist2.setMonthlyListeners(500000);
@@ -42,6 +45,38 @@ public class Main {
         System.out.println("Before: " + song1.getTitle());
         song1.setTitle("Save your tears");
         System.out.println("After: " + song1.getTitle());
-    }
 
+        Podcast podcast1 = new Podcast("Tech Talk", 1800, "Alex", 12);
+
+        ArrayList<MediaItem> library = new ArrayList<>();
+        library.add(song1);
+        library.add(song3);
+        library.add(podcast1);
+
+        System.out.println();
+        System.out.println("---Library---");
+        for (MediaItem item : library) {
+            System.out.println(item.getInfo());
+        }
+
+        System.out.println();
+        System.out.println("--- Filter: Synth-Pop ---");
+        for (Song s : playlist.filterByGenre("Synth-Pop")) {
+            System.out.println(s);
+        }
+
+        System.out.println();
+        System.out.println("--- Search: Starboy ---");
+        System.out.println(playlist.findByTitle("Starboy"));
+
+        System.out.println();
+        System.out.println("--- Sorted by duration ---");
+        playlist.sortByDuration();
+        playlist.printSongs();
+
+        System.out.println();
+        System.out.println("--- Sorted by title ---");
+        playlist.sortByTitle();
+        playlist.printSongs();
+    }
 }
